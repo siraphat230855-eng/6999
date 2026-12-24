@@ -1,1 +1,351 @@
 
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Social | Contact</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Prompt', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  color: white;
+  background:
+    radial-gradient(ellipse at 20% 20%, #25134d 0%, transparent 45%),
+    radial-gradient(ellipse at 80% 80%, #102b4b 0%, transparent 45%),
+    #050510;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* SHOOTING STARS */
+.shooting-stars {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.shooting-stars span {
+  position: absolute;
+  top: var(--top);
+  right: var(--right);
+  width: 160px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.15),
+    #ffffff
+  );
+  border-radius: 50%;
+  filter: drop-shadow(0 0 6px #8bdcff);
+  opacity: 0;
+  transform: rotate(-45deg);
+  animation: meteor var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+.shooting-stars span::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 3px #8bdcff;
+}
+
+@keyframes meteor {
+  0% {
+    opacity: 0;
+    transform: translate(0,0) rotate(-45deg);
+  }
+  5% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0;
+    transform: translate(-700px,700px) rotate(-45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-700px,700px) rotate(-45deg);
+  }
+}
+
+/* MAIN CARD */
+.card {
+  width: 100%;
+  max-width: 430px;
+  padding: 35px 25px 25px;
+  border: 1px solid rgba(255,255,255,.20);
+  border-radius: 28px;
+  background: rgba(20,20,38,.28);
+  box-shadow: 0 0 35px rgba(130,60,255,.12);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  text-align: center;
+  position: relative;
+  animation: appear .8s ease;
+  z-index: 1;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FAST SHOT PROFILE */
+.avatar {
+  width: 115px;
+  height: 115px;
+  margin: auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(192,132,252,.9);
+  box-shadow:
+    0 0 15px rgba(168,85,247,.65),
+    0 0 35px rgba(126,34,206,.35);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+h1 {
+  font-size: 25px;
+  font-weight: 700;
+  margin-top: 20px;
+  letter-spacing: .5px;
+}
+
+.bio {
+  font-size: 13px;
+  color: #d0d1e2;
+  margin-top: 8px;
+  margin-bottom: 28px;
+}
+
+/* STATUS */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 5px 13px;
+  font-size: 11px;
+  border-radius: 30px;
+  color: #86efac;
+  background: rgba(34,197,94,.10);
+  border: 1px solid rgba(34,197,94,.25);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+/* SOCIAL BUTTONS */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 19px;
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 15px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.055);
+  transition: .3s ease;
+  overflow: hidden;
+}
+
+.btn-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.btn i {
+  font-size: 21px;
+}
+
+.btn .arrow {
+  font-size: 13px;
+  color: #9294ad;
+}
+
+.btn:hover {
+  transform: translateY(-4px) scale(1.015);
+  background: rgba(255,255,255,.12);
+  border-color: rgba(255,255,255,.35);
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+/* ICON COLORS */
+.line i { color: #06C755; }
+.ig i { color: #ec4899; }
+.fb i { color: #3b82f6; }
+.donate i { color: #fbbf24; }
+
+.line:hover { box-shadow: 0 0 22px rgba(6,199,85,.18); }
+.ig:hover { box-shadow: 0 0 22px rgba(236,72,153,.18); }
+.fb:hover { box-shadow: 0 0 22px rgba(59,130,246,.18); }
+.donate:hover { box-shadow: 0 0 22px rgba(251,191,36,.18); }
+
+/* FOOTER */
+footer {
+  margin-top: 27px;
+  color: #b0b1c7;
+  font-size: 11px;
+}
+
+footer span {
+  color: #a78bfa;
+}
+
+/* MOBILE */
+@media(max-width:400px) {
+  .card {
+    padding: 30px 18px 22px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+}
+
+/* REDUCE MOTION */
+@media(prefers-reduced-motion: reduce) {
+  .card,
+  .shooting-stars span {
+    animation: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SHOOTING STARS BACKGROUND -->
+<div class="shooting-stars">
+  <span style="--top:10%;--right:-5%;--delay:0s;--duration:7s"></span>
+  <span style="--top:25%;--right:15%;--delay:2s;--duration:9s"></span>
+  <span style="--top:40%;--right:-10%;--delay:4s;--duration:8s"></span>
+  <span style="--top:55%;--right:20%;--delay:1s;--duration:10s"></span>
+  <span style="--top:70%;--right:-5%;--delay:5s;--duration:8s"></span>
+  <span style="--top:85%;--right:25%;--delay:3s;--duration:9s"></span>
+  <span style="--top:5%;--right:45%;--delay:6s;--duration:11s"></span>
+  <span style="--top:35%;--right:60%;--delay:7s;--duration:10s"></span>
+</div>
+
+<!-- PROFILE CARD -->
+<div class="card">
+
+  <!-- FAST SHOT PROFILE IMAGE -->
+  <div class="avatar">
+    <img src="profile.webp" alt="FAST SHOT Profile">
+  </div>
+
+  <h1>🔥 ช่องทางการติดต่อ 🔥</h1>
+
+  <div class="status">
+    <span class="dot"></span>
+    SOCIAL CONNECTION
+  </div>
+
+  <p class="bio">
+    ยินดีต้อนรับเข้าสู่ช่องทางส่วนตัวของผม<br>
+    เลือกช่องทางที่ต้องการติดต่อได้เลย 👇
+  </p>
+
+  <div class="links">
+
+    <a href="https://line.me/ti/p/XMyJgKRDBZ"
+       target="_blank" rel="noopener noreferrer" class="btn line">
+      <span class="btn-left">
+        <i class="fa-brands fa-line"></i>
+        LINE
+      </span>
+      <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+    <a href="https://www.instagram.com/non_pim1?cnvx=MXRrazNkcGl5eWx6Ng%3D%3D&utm_source=qr"
+       target="_blank" rel="noopener noreferrer" class="btn ig">
+      <span class="btn-left">
+        <i class="fa-brands fa-instagram"></i>
+        Instagram
+      </span>
+      <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+    <a href="https://www.facebook.com/withyannth?"
+       target="_blank" rel="noopener noreferrer" class="btn fb">
+      <span class="btn-left">
+        <i class="fa-brands fa-facebook"></i>
+        Facebook
+      </span>
+      <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+    <a href="https://ezdn.app/fartshot"
+       target="_blank" rel="noopener noreferrer" class="btn donate">
+      <span class="btn-left">
+        <i class="fa-solid fa-heart"></i>
+        โดเนท / สนับสนุน
+      </span>
+      <i class="fa-solid fa-arrow-up-right-from-square arrow"></i>
+    </a>
+
+  </div>
+
+  <footer>
+    MADE WITH <span>♥</span> | THANK YOU FOR VISITING
+  </footer>
+
+</div>
+
+</body>
+</html>
