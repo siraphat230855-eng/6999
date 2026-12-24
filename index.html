@@ -43,10 +43,10 @@ body {
 .bg-3d-image {
   position: absolute;
   inset: -8%;
-  background: url('CA3CCF8E-07EF-4542-A288-DA069208CD44.png') center center / cover no-repeat;
+  background: url('bg.png') center center / cover no-repeat;
   transform-style: preserve-3d;
   animation: float3D 14s ease-in-out infinite;
-  filter: brightness(0.75) contrast(1.1);
+  filter: brightness(1) contrast(1.15);
   will-change: transform;
 }
 
@@ -54,7 +54,7 @@ body {
 .bg-overlay {
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(10, 5, 25, 0.25) 0%, rgba(5, 5, 16, 0.72) 100%);
+  background: radial-gradient(circle at center, rgba(10, 5, 25, 0.08) 0%, rgba(5, 5, 16, 0.42) 100%);
   z-index: 1;
   pointer-events: none;
 }
@@ -103,14 +103,14 @@ body {
   width: 100%;
   max-width: 430px;
   padding: 35px 25px 25px;
-  border: 1px solid rgba(192, 132, 252, 0.35);
+  border: 1px solid rgba(192, 132, 252, 0.38);
   border-radius: 28px;
-  background: rgba(15, 15, 30, 0.52);
+  background: rgba(15, 15, 30, 0.36);
   box-shadow:
     0 0 35px rgba(130, 60, 255, 0.25),
     inset 0 0 20px rgba(139, 92, 246, 0.12);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
   text-align: center;
   position: relative;
   animation: appear .8s ease;
@@ -128,7 +128,7 @@ body {
   }
 }
 
-/* FAST SHOT PROFILE */
+/* CIRCULAR LOGO PROFILE */
 .avatar {
   width: 115px;
   height: 115px;
@@ -159,9 +159,10 @@ h1 {
 
 .bio {
   font-size: 13px;
-  color: #d8d9eb;
+  color: #e4e5f5;
   margin-top: 8px;
   margin-bottom: 28px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
 }
 
 /* STATUS */
@@ -174,8 +175,8 @@ h1 {
   font-size: 11px;
   border-radius: 30px;
   color: #86efac;
-  background: rgba(34, 197, 94, .12);
-  border: 1px solid rgba(34, 197, 94, .30);
+  background: rgba(34, 197, 94, .14);
+  border: 1px solid rgba(34, 197, 94, .32);
 }
 
 .dot {
@@ -204,8 +205,8 @@ h1 {
   font-size: 15px;
   font-weight: 600;
   border-radius: 15px;
-  border: 1px solid rgba(255, 255, 255, .20);
-  background: rgba(255, 255, 255, .075);
+  border: 1px solid rgba(255, 255, 255, .24);
+  background: rgba(15, 15, 30, 0.45);
   transition: .3s ease;
   overflow: hidden;
 }
@@ -222,13 +223,13 @@ h1 {
 
 .btn .arrow {
   font-size: 13px;
-  color: #b0b2cc;
+  color: #c4c6de;
 }
 
 .btn:hover {
   transform: translateY(-4px) scale(1.015);
-  background: rgba(255, 255, 255, .15);
-  border-color: rgba(255, 255, 255, .40);
+  background: rgba(255, 255, 255, .16);
+  border-color: rgba(255, 255, 255, .42);
   box-shadow: 0 10px 25px rgba(0, 0, 0, .35);
 }
 
@@ -246,12 +247,13 @@ h1 {
 /* FOOTER */
 footer {
   margin-top: 27px;
-  color: #c2c4da;
+  color: #d0d2e6;
   font-size: 11px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
 }
 
 footer span {
-  color: #a78bfa;
+  color: #c084fc;
 }
 
 /* MOBILE */
@@ -289,9 +291,9 @@ footer span {
 <!-- PROFILE CARD -->
 <div class="card">
 
-  <!-- FAST SHOT PROFILE IMAGE -->
+  <!-- CIRCULAR LOGO PROFILE IMAGE -->
   <div class="avatar">
-    <img src="profile.webp" alt="FAST SHOT Profile">
+    <img src="bg.png" alt="Logo Profile">
   </div>
 
   <h1>🔥 ช่องทางการติดต่อ 🔥</h1>
