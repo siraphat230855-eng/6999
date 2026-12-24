@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -24,74 +23,79 @@ body {
   justify-content: center;
   padding: 25px;
   color: white;
-  background:
-    radial-gradient(ellipse at 20% 20%, #25134d 0%, transparent 45%),
-    radial-gradient(ellipse at 80% 80%, #102b4b 0%, transparent 45%),
-    #050510;
+  background-color: #050510;
   overflow-x: hidden;
   position: relative;
 }
 
-/* SHOOTING STARS */
-.shooting-stars {
+/* 3D BACKGROUND CONTAINER */
+.bg-3d-wrapper {
   position: fixed;
   inset: 0;
+  perspective: 1000px;
   overflow: hidden;
-  pointer-events: none;
   z-index: 0;
+  pointer-events: none;
+  background: #03030a;
 }
 
-.shooting-stars span {
+/* 3D MOVING IMAGE */
+.bg-3d-image {
   position: absolute;
-  top: var(--top);
-  right: var(--right);
-  width: 160px;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,.15),
-    #ffffff
-  );
-  border-radius: 50%;
-  filter: drop-shadow(0 0 6px #8bdcff);
-  opacity: 0;
-  transform: rotate(-45deg);
-  animation: meteor var(--duration) linear infinite;
-  animation-delay: var(--delay);
+  inset: -8%;
+  background: url('CA3CCF8E-07EF-4542-A288-DA069208CD44.png') center center / cover no-repeat;
+  transform-style: preserve-3d;
+  animation: float3D 14s ease-in-out infinite;
+  filter: brightness(0.75) contrast(1.1);
+  will-change: transform;
 }
 
-.shooting-stars span::after {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: -2px;
-  width: 5px;
-  height: 5px;
-  background: white;
-  border-radius: 50%;
-  box-shadow: 0 0 10px 3px #8bdcff;
+/* DARK OVERLAY FOR READABILITY */
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(10, 5, 25, 0.25) 0%, rgba(5, 5, 16, 0.72) 100%);
+  z-index: 1;
+  pointer-events: none;
 }
 
-@keyframes meteor {
+@keyframes float3D {
   0% {
-    opacity: 0;
-    transform: translate(0,0) rotate(-45deg);
-  }
-  5% {
-    opacity: 1;
+    transform: scale(1.08) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg);
   }
   25% {
-    opacity: 1;
+    transform: scale(1.12) translate3d(-12px, -10px, 25px) rotateX(3deg) rotateY(-3deg);
   }
-  40% {
-    opacity: 0;
-    transform: translate(-700px,700px) rotate(-45deg);
+  50% {
+    transform: scale(1.10) translate3d(10px, 8px, 15px) rotateX(-2.5deg) rotateY(3.5deg);
+  }
+  75% {
+    transform: scale(1.13) translate3d(-8px, 12px, 30px) rotateX(2deg) rotateY(2deg);
   }
   100% {
-    opacity: 0;
-    transform: translate(-700px,700px) rotate(-45deg);
+    transform: scale(1.08) translate3d(0px, 0px, 0px) rotateX(0deg) rotateY(0deg);
   }
+}
+
+/* LIGHTNING FLASH EFFECT */
+.lightning-flash {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(168, 85, 247, 0.35), rgba(56, 189, 248, 0.2), transparent 70%);
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* CANVAS FOR ANIMATED LIGHTNING */
+#lightningCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
 }
 
 /* MAIN CARD */
@@ -99,16 +103,18 @@ body {
   width: 100%;
   max-width: 430px;
   padding: 35px 25px 25px;
-  border: 1px solid rgba(255,255,255,.20);
+  border: 1px solid rgba(192, 132, 252, 0.35);
   border-radius: 28px;
-  background: rgba(20,20,38,.28);
-  box-shadow: 0 0 35px rgba(130,60,255,.12);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
+  background: rgba(15, 15, 30, 0.52);
+  box-shadow:
+    0 0 35px rgba(130, 60, 255, 0.25),
+    inset 0 0 20px rgba(139, 92, 246, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   text-align: center;
   position: relative;
   animation: appear .8s ease;
-  z-index: 1;
+  z-index: 10;
 }
 
 @keyframes appear {
@@ -129,10 +135,10 @@ body {
   margin: auto;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid rgba(192,132,252,.9);
+  border: 3px solid rgba(192, 132, 252, .9);
   box-shadow:
-    0 0 15px rgba(168,85,247,.65),
-    0 0 35px rgba(126,34,206,.35);
+    0 0 15px rgba(168, 85, 247, .75),
+    0 0 35px rgba(56, 189, 248, .45);
 }
 
 .avatar img {
@@ -148,11 +154,12 @@ h1 {
   font-weight: 700;
   margin-top: 20px;
   letter-spacing: .5px;
+  text-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
 }
 
 .bio {
   font-size: 13px;
-  color: #d0d1e2;
+  color: #d8d9eb;
   margin-top: 8px;
   margin-bottom: 28px;
 }
@@ -167,8 +174,8 @@ h1 {
   font-size: 11px;
   border-radius: 30px;
   color: #86efac;
-  background: rgba(34,197,94,.10);
-  border: 1px solid rgba(34,197,94,.25);
+  background: rgba(34, 197, 94, .12);
+  border: 1px solid rgba(34, 197, 94, .30);
 }
 
 .dot {
@@ -197,8 +204,8 @@ h1 {
   font-size: 15px;
   font-weight: 600;
   border-radius: 15px;
-  border: 1px solid rgba(255,255,255,.16);
-  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255, 255, 255, .20);
+  background: rgba(255, 255, 255, .075);
   transition: .3s ease;
   overflow: hidden;
 }
@@ -215,14 +222,14 @@ h1 {
 
 .btn .arrow {
   font-size: 13px;
-  color: #9294ad;
+  color: #b0b2cc;
 }
 
 .btn:hover {
   transform: translateY(-4px) scale(1.015);
-  background: rgba(255,255,255,.12);
-  border-color: rgba(255,255,255,.35);
-  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  background: rgba(255, 255, 255, .15);
+  border-color: rgba(255, 255, 255, .40);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .35);
 }
 
 /* ICON COLORS */
@@ -231,15 +238,15 @@ h1 {
 .fb i { color: #3b82f6; }
 .donate i { color: #fbbf24; }
 
-.line:hover { box-shadow: 0 0 22px rgba(6,199,85,.18); }
-.ig:hover { box-shadow: 0 0 22px rgba(236,72,153,.18); }
-.fb:hover { box-shadow: 0 0 22px rgba(59,130,246,.18); }
-.donate:hover { box-shadow: 0 0 22px rgba(251,191,36,.18); }
+.line:hover { box-shadow: 0 0 22px rgba(6, 199, 85, .30); }
+.ig:hover { box-shadow: 0 0 22px rgba(236, 72, 153, .30); }
+.fb:hover { box-shadow: 0 0 22px rgba(59, 130, 246, .30); }
+.donate:hover { box-shadow: 0 0 22px rgba(251, 191, 36, .30); }
 
 /* FOOTER */
 footer {
   margin-top: 27px;
-  color: #b0b1c7;
+  color: #c2c4da;
   font-size: 11px;
 }
 
@@ -260,7 +267,7 @@ footer span {
 /* REDUCE MOTION */
 @media(prefers-reduced-motion: reduce) {
   .card,
-  .shooting-stars span {
+  .bg-3d-image {
     animation: none;
   }
 }
@@ -269,17 +276,15 @@ footer span {
 
 <body>
 
-<!-- SHOOTING STARS BACKGROUND -->
-<div class="shooting-stars">
-  <span style="--top:10%;--right:-5%;--delay:0s;--duration:7s"></span>
-  <span style="--top:25%;--right:15%;--delay:2s;--duration:9s"></span>
-  <span style="--top:40%;--right:-10%;--delay:4s;--duration:8s"></span>
-  <span style="--top:55%;--right:20%;--delay:1s;--duration:10s"></span>
-  <span style="--top:70%;--right:-5%;--delay:5s;--duration:8s"></span>
-  <span style="--top:85%;--right:25%;--delay:3s;--duration:9s"></span>
-  <span style="--top:5%;--right:45%;--delay:6s;--duration:11s"></span>
-  <span style="--top:35%;--right:60%;--delay:7s;--duration:10s"></span>
+<!-- 3D BACKGROUND IMAGE -->
+<div class="bg-3d-wrapper">
+  <div class="bg-3d-image" id="bg3d"></div>
 </div>
+<div class="bg-overlay"></div>
+<div class="lightning-flash" id="lightningFlash"></div>
+
+<!-- ANIMATED LIGHTNING CANVAS -->
+<canvas id="lightningCanvas"></canvas>
 
 <!-- PROFILE CARD -->
 <div class="card">
@@ -347,6 +352,119 @@ footer span {
 
 </div>
 
+<script>
+// === 1. ANIMATED LIGHTNING CANVAS ===
+const canvas = document.getElementById('lightningCanvas');
+const ctx = canvas.getContext('2d');
+const flash = document.getElementById('lightningFlash');
+
+let w, h;
+function resize() {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resize);
+resize();
+
+function drawBolt(x1, y1, x2, y2, displace, depth) {
+  if (displace < 8 || depth <= 0) {
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    return;
+  }
+
+  let midX = (x1 + x2) / 2;
+  let midY = (y1 + y2) / 2;
+  midX += (Math.random() - 0.5) * displace;
+  midY += (Math.random() - 0.5) * displace;
+
+  drawBolt(x1, y1, midX, midY, displace / 2, depth - 1);
+  drawBolt(midX, midY, x2, y2, displace / 2, depth - 1);
+
+  if (Math.random() < 0.25 && depth > 2) {
+    const branchX = midX + (Math.random() - 0.5) * displace * 1.8;
+    const branchY = midY + Math.random() * displace * 1.5;
+    drawBolt(midX, midY, branchX, branchY, displace / 2, depth - 2);
+  }
+}
+
+let bolts = [];
+let flashAlpha = 0;
+
+function spawnLightning() {
+  const startX = Math.random() * w;
+  const startY = Math.random() < 0.7 ? -20 : Math.random() * h * 0.4;
+  const endX = startX + (Math.random() - 0.5) * w * 0.55;
+  const endY = h * (0.45 + Math.random() * 0.65);
+
+  const colors = ['#7dd3fc', '#c084fc', '#e0f2fe'];
+  const color = colors[Math.floor(Math.random() * colors.length)];
+
+  bolts.push({
+    x1: startX, y1: startY,
+    x2: endX, y2: endY,
+    life: 1,
+    decay: 0.04 + Math.random() * 0.04,
+    color: color
+  });
+
+  if (Math.random() < 0.6) {
+    flashAlpha = 0.35 + Math.random() * 0.25;
+  }
+}
+
+function animate() {
+  ctx.clearRect(0, 0, w, h);
+
+  if (Math.random() < 0.07) {
+    spawnLightning();
+  }
+
+  for (let i = bolts.length - 1; i >= 0; i--) {
+    const b = bolts[i];
+    ctx.save();
+    ctx.globalAlpha = b.life;
+    ctx.strokeStyle = b.color;
+    ctx.shadowColor = b.color;
+    ctx.shadowBlur = 18;
+    ctx.lineWidth = 2.2 * b.life;
+
+    drawBolt(b.x1, b.y1, b.x2, b.y2, 130, 5);
+
+    ctx.strokeStyle = '#ffffff';
+    ctx.shadowBlur = 6;
+    ctx.lineWidth = 0.9 * b.life;
+    drawBolt(b.x1, b.y1, b.x2, b.y2, 130, 5);
+    ctx.restore();
+
+    b.life -= b.decay;
+    if (b.life <= 0) {
+      bolts.splice(i, 1);
+    }
+  }
+
+  if (flashAlpha > 0.01) {
+    flash.style.opacity = flashAlpha;
+    flashAlpha *= 0.85;
+  } else {
+    flash.style.opacity = 0;
+  }
+
+  requestAnimationFrame(animate);
+}
+animate();
+
+// === 2. 3D PARALLAX TILT ON MOUSE MOVE ===
+const bg3d = document.getElementById('bg3d');
+document.addEventListener('mousemove', (e) => {
+  const x = (e.clientX / window.innerWidth - 0.5) * 14;
+  const y = (e.clientY / window.innerHeight - 0.5) * 14;
+  bg3d.style.animation = 'none';
+  bg3d.style.transform = `scale(1.12) translate3d(${-x}px, ${-y}px, 20px) rotateX(${-y * 0.35}deg) rotateY(${x * 0.35}deg)`;
+});
+</script>
+
 </body>
 </html>
- 
